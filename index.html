@@ -123,6 +123,19 @@ input,textarea{font:inherit;padding:12px;border:1.5px solid #9aa8a0;border-radiu
  .stage img{width:88vw;height:68%}
  .next{grid-template-columns:1fr 46%}
 }
+/* Home greeting */
+.hello{color:#1f4d5c}
+.hello small,.hello span{display:block}
+.hello small{font:700 .85rem/1.4 Karla,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--protea);margin-bottom:1.1em}
+.hello em{font-style:italic;background:linear-gradient(transparent 68%,var(--wash) 68% 92%,transparent 92%);padding:0 .08em}
+.hello .c1{color:#b23c26;--wash:#f8d6c8}
+.hello .c2{color:#1c6c96;--wash:#cfe8f4}
+.hello .c3{color:#2c6a50;--wash:#d6ead4}
+.hello span{font:italic 400 .5em/1.45 "Young Serif",Georgia,serif;color:#8a5a14;margin-top:.9em;padding-top:.9em;border-top:3px solid #e8b44c;max-width:24em}
+.hello>*{animation:rise .9s ease both}
+.hello span{animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.hello>*{animation:none}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
@@ -139,7 +152,7 @@ input,textarea{font:inherit;padding:12px;border:1.5px solid #9aa8a0;border-radiu
 
 <section class="page" id="home">
   <div class="open">
-    <h1>Welcome to Terry Angelos Studio – an imaginarium of art, textiles and stories, woven with wonder, curiosity and fearless vulnerability.</h1>
+    <h1 class="hello"><small>Welcome to Terry Angelos Studio</small>An imaginarium of <em class="c1">art</em>, <em class="c2">textiles</em> and <em class="c3">stories</em><span>woven with wonder, curiosity and fearless vulnerability.</span></h1>
     <div class="film" id="film"></div>
   </div>
   <div class="sage"><div class="wrap two top">
