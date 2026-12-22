@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Terry Angelos Studio (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2b26;--soft:#53615b;--leaf:#2c6a50;--protea:#c4472f;--line:#dfe5e0;--sage:#eef3ec;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 1.09rem/1.65 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.16;text-wrap:balance;margin:0 0 .6em}
+h1{font-size:clamp(1.75rem,4vw,3.3rem)}
+h2{font-size:clamp(1.45rem,2.7vw,2.2rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1.1em;max-width:66ch}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--leaf);text-underline-offset:.2em}
+a:hover{color:var(--protea)}
+:focus-visible{outline:3px solid var(--protea);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:#fff;padding:10px}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px var(--gut);view-transition-name:top}
+header .logo img{height:52px;width:auto}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav a[aria-current]{border-color:var(--protea)}
+#menu{display:none;font:inherit;font-weight:600;background:none;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;color:var(--ink)}
+
+.page{display:none}.page.on{display:block}
+.wrap{padding:clamp(36px,6vw,84px) var(--gut);max-width:1280px;margin:auto}
+.sage{background:var(--sage)}
+.btn{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:99px;margin:4px 8px 8px 0;border:0;font-size:1rem;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.line{background:none;color:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--leaf)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.two.top{align-items:start}
+.pagehero{width:100%;max-height:78vh;object-fit:contain;background:#fff}
+
+/* Home opening film: whole pictures only, never cropped */
+.open{overflow:clip;display:grid;grid-template-columns:1.05fr 1fr;gap:4vw;align-items:center;min-height:calc(100svh - 70px);padding:24px var(--gut);max-width:1400px;margin:auto}
+.film{position:relative;height:min(78svh,760px)}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translate(7%,3%);transition:opacity 1.8s ease,transform 6.5s cubic-bezier(.2,.5,.3,1)}
+.film img.in{opacity:1;transform:none}
+.film img.out{opacity:0;transform:translate(-7%,-3%)}
+
+/* River: scroll moves the art */
+.river{position:relative}
+.stage{position:sticky;top:70px;height:calc(100svh - 70px);overflow:hidden;background:#fff}
+.stage img{position:absolute;left:50%;top:44%;width:min(76vw,1000px);height:72%;object-fit:contain;opacity:0;will-change:transform,opacity}
+.cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;padding:0 20px}
+.cap b{display:block;font:400 1.35rem/1.3 "Young Serif",serif}
+.cap span{color:var(--soft)}
+.track{position:absolute;left:var(--gut);right:var(--gut);bottom:10px;height:2px;background:var(--line)}
+.track i{display:block;height:100%;background:var(--protea);transform-origin:left;transform:scaleX(0)}
+
+.roles{display:grid;gap:clamp(40px,6vw,80px)}
+.role{display:grid;grid-template-columns:300px 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.role:nth-child(even){grid-template-columns:1fr 300px}.role:nth-child(even) img{order:2}
+
+/* Ribbon */
+.ribbon{overflow:hidden;padding:24px 0}
+.ribbon div{display:flex;width:max-content;animation:drift 70s linear infinite}
+.ribbon:hover div,.ribbon:focus-within div{animation-play-state:paused}
+.ribbon a{flex:none;padding:0 22px}
+.ribbon img{height:min(54vh,440px);width:auto}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+.quotes{columns:2;column-gap:48px}
+blockquote{margin:0 0 30px;break-inside:avoid;border-top:2px solid var(--leaf);padding-top:16px}
+blockquote p{margin-bottom:.6em}
+blockquote footer{color:var(--soft);font-size:.98rem}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px 44px}
+.logos{display:flex;flex-wrap:wrap;gap:28px 44px;align-items:center}
+.logos img{height:74px;width:auto;object-fit:contain}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,44%),1fr));gap:36px 26px;align-items:end}
+.wall a{color:var(--ink);text-decoration:none}
+.wall img{width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wall a:hover img{transform:translateY(-8px)}
+.wall span{display:block;margin-top:10px;font-weight:600}
+.wall small{color:var(--soft);font-size:1rem}
+.cats{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:10px}
+.cats a{display:block;border:1.5px solid var(--leaf);border-radius:99px;padding:9px 18px;text-decoration:none}
+form{display:grid;gap:16px;max-width:560px}
+label{font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px;border:1.5px solid #9aa8a0;border-radius:8px;width:100%;color:var(--ink);background:#fff}
+
+/* Next page: its picture grows into the next page */
+.next{display:grid;grid-template-columns:1fr minmax(0,420px);gap:30px;align-items:center;border-top:1px solid var(--line);padding:40px var(--gut);text-decoration:none;color:var(--ink)}
+.next span{font:400 clamp(1.7rem,4vw,3rem)/1.1 "Young Serif",serif;text-align:right}
+.next img{max-height:250px;width:100%;object-fit:contain}
+
+.foot{background:var(--ink);color:#e9efeb}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:34px;padding-block:52px}
+.foot a{color:#fff;overflow-wrap:anywhere}.foot h3{margin-bottom:.4em}
+.foot ul{list-style:none;padding:0;margin:0}.foot li{margin-bottom:6px}
+.foot button{font:inherit;color:#fff;background:none;border:1px solid #8fa197;border-radius:99px;padding:9px 18px;cursor:pointer}
+
+::view-transition-group(hero){animation-duration:.85s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
+.still .ribbon{overflow-x:auto}.still .ribbon div{animation:none}
+.still .film img,.still .wall img{transition:none}
+@media(max-width:1020px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px var(--gut) 20px;flex-direction:column}
+ nav.open-nav{display:flex}
+}
+@media(max-width:760px){
+ .open{grid-template-columns:1fr;gap:16px;padding-top:12px}
+ .film{height:52svh}
+ .two,.role,.role:nth-child(even){grid-template-columns:1fr}
+ .role:nth-child(even) img{order:0}
+ .role img{width:240px}
+ .quotes{columns:1}
+ .stage img{width:88vw;height:68%}
+ .next{grid-template-columns:1fr 46%}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#/home" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><img src="data:image/jpeg;base64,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" alt="Portrait of Terry Angelos" style="width:60px;height:60px;border-radius:50%;object-fit:cover;-webkit-mask-image:radial-gradient(circle,#000 60%,transparent 72%);mask-image:radial-gradient(circle,#000 60%,transparent 72%)"><span>Terry Angelos Studio</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#/home">Home</a><a href="#/about">About</a><a href="#/artist">Artist/Illustrator</a><a href="#/author">Author</a><a href="#/speaker">Speaker</a><a href="#/portfolio">Portfolio</a><a href="#/shop">Shop</a><a href="#/contact">Contact</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="page" id="home">
+  <div class="open">
+    <h1>Welcome to Terry Angelos Studio – an imaginarium of art, textiles and stories, woven with wonder, curiosity and fearless vulnerability.</h1>
+    <div class="film" id="film"></div>
+  </div>
+  <div class="sage"><div class="wrap two top">
+    <p>Terry navigates life guided by curiosity, anchored in uncluttered faith, and driven by a quest for wonder, purpose, authenticity, and adventure. Her journey is one of continuous exploration, playful creativity and delight in the natural world.</p>
+    <p>As an accomplished artist, author, and speaker, Terry inspires others to embark on their own adventures of self-discovery and growth. Her philosophy centres around embracing the unknown with a heart full of wonder. She lives by the belief that wholeness comes from gathering the scattered pieces of a life and making something fierce and beautiful of them.</p>
+  </div></div>
+  <div class="river" id="river"><div class="stage" id="stage"><div class="cap"><b id="capT"></b><span id="capK"></span> <a id="capL">View in the Shop</a></div><div class="track"><i id="bar"></i></div></div></div>
+  <div class="wrap roles">
+    <article class="role"><img data-u="2025/09/terry-artist-scaled-e1757591567612-300x300.jpg" alt="Terry the artist smiling for the camera at her Shongweni Market stall"><div><h2>Terry the Artist</h2><p>A nature-obsessed illustrator and textile designer, Terry Angelos brings curiosity and whimsy to life through delicate watercolours, distinctive patterns and sustainable design. Her work invites you to see the wonder in the wild and the everyday.</p><a class="btn" href="#/artist">Explore Terry’s Art</a></div></article>
+    <article class="role"><img data-u="2025/03/Terry-the-Author-300x300.jpg" alt="Terry holding up her book White Trash"><div><h2>Terry the Author</h2><p>With a voice both raw and reflective, Terry writes candidly about identity, resilience, and reinvention. Her bestselling memoir and essays explore the beauty and chaos of a life fully lived.</p><a class="btn" href="#/author">Read Terry’s Stories</a></div></article>
+    <article class="role"><img data-u="2025/03/Terry-the-Speaker-300x300.jpg" alt="Terry speaking into a microphone"><div><h2>Terry the Speaker</h2><p>Known for her refreshing honesty, humor, and insight, Terry shares her unconventional journey with audiences seeking connection, courage, and transformation.</p><a class="btn" href="#/speaker">Discover Terry the Speaker</a></div></article>
+    <p><a href="#/about">Curious to find out more about Terry?</a></p>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <img class="pagehero" data-u="2025/08/About-page.webp" alt="A collage about Terry Angelos showing her in early childhood and things she loved to collect">
+  <div class="wrap"><h1>Want To Find Out More About Terry Angelos?</h1>
+    <h2>“Curiosity is my compass, uncluttered faith my bedrock and a life filled with wonder, purpose, authenticity and adventure my goal.”</h2>
+    <p>Born in 1969, I grew up barefoot and wide-eyed in the wilds of <b>Rhodesia (now Zimbabwe)</b>, where war and wonder lived side by side. My earliest memories are soaked in nature and contradiction — making mud pies, collecting butterflies, rescuing baby birds, living with guns and roadblocks, and asking far too many questions.</p></div>
+  <div class="sage"><div class="wrap two"><div><h2>A Curious Life</h2>
+    <p>That early curiosity and hunger to explore never left me. It’s the thread that’s pulled me through many chapters of my life: from <b>fine artist</b> to <b>creative entrepreneur</b>, from <b>call girl</b> to <b>cult member</b>, from <b>mother</b> to <b>memoirist.</b></p>
+    <p>When I was nine, I used a tube of toothpaste as glue and turned a bag of confetti into a giant mosaic on my bedroom wall. That knack for making something magical out of the unexpected has shaped my life ever since.</p>
+    <p>By High School I was designing costumes for the <b>Michaelhouse</b> production of <i>A Midsummer Night’s Dream</i> and in my matric year won the <b>Atkinson Prize</b> for best art student.</p></div>
+    <img data-u="2025/09/Young-Terry-the-Artist-300x300.jpg" alt="Collage of Terry as a young artist"></div></div>
+  <div class="wrap two"><img data-u="2025/09/Terrys-Studio-240x300.jpg" alt="Terry's Studio"><div><h2>A Creative Career</h2>
+    <p>Over the years, I’ve built a versatile creative career as an <a href="#/artist">artist, illustrator</a>, <a href="#/author">author</a> and <a href="#/speaker">speaker</a> rooted in storytelling and nature.</p>
+    <p>I’ve painted murals for restaurants in <b>Johannesburg</b>, launched a children’s events business called <b>Wart and Fish Trading</b>, and founded the award-winning <b>Homegrown Design Fair</b>.</p>
+    <p>I’ve collaborated with <b>Mr Price Home</b> on textile collections and a glamping showcase, opened my own concept store, <b>Anthology</b>, and staged countless exhibitions and pop-up shops.</p>
+    <p><b>Terry Angelos’ Studio</b> is more than just a workspace. It’s a reflection of a lifetime of experiences — a place where art, storytelling, and memory come together.</p></div></div>
+  <div class="sage"><div class="wrap two"><div><h2>Life Lately</h2>
+    <p>In 2020, I set up a permanent stall at the <b>Shongweni Farmers Market</b>, which has become a “must-see” stop for locals and visitors. My art prints and textiles—quirky, playful, and uniquely South African—continue to find their way into homes around the world.</p>
+    <p>Today, I live on the edge of a river in <b>Durban, South Africa</b>, surrounded by tropical jungle, where the birds are noisy, the light is golden, and everything is a little bit overgrown.</p>
+    <p>My studio is filled with collected curiosities — feathers, bones, seed pods, and fragments of pattern and story.</p>
+    <p>I’m married to the love of my life, my three children are all grown, and I share the space with a scrappy little pug named Juniper.</p></div>
+    <img data-u="2025/08/Juniper-1-276x300.jpg" alt="Juniper"></div></div>
+</section>
+
+<section class="page" id="artist">
+  <img class="pagehero" data-u="2025/08/Artitst.webp" alt="A collage of artworks by Terry Angelos the Artist">
+  <div class="wrap"><h1>Terry’s Artistic Style and Inspiration</h1>
+    <p>Terry Angelos <b>is a South African artist whose nature-inspired aesthetic celebrates the beauty and diversity of local flora and fauna.</b> Her intricate illustrations reflect a lifelong connection to the natural world and a passion for capturing its whimsy, vibrancy, and character.</p>
+    <p><a href="#/about">Learn more about Terry’s creative journey on the About page.</a></p></div>
+  <div class="ribbon" aria-label="Artwork by Terry Angelos"><div id="ribbon"></div></div>
+  <div class="wrap two top"><div><h2>Early Life and Creative Roots</h2>
+    <p>Terry’s love of nature and natural curiosities began in <b>Africa</b>, exploring the bush, fishing in muddy dams, and spending summer holidays along the <b>South African coastline</b>. She grew up in a creative household — her father an art teacher, and her mother, a creative homemaker and junior school teacher, encouraged curiosity and imagination.</p>
+    <p><b>“I grew up in a home that encouraged curiosity and imagination. My mother was always making something — our clothes, candles, batik, and macrame.”</b></p></div>
+    <div><h2>Style and Mediums</h2>
+    <p>Terry’s artistic style <b>blends watercolour and ink</b>, capturing the personality and quirkiness of her subjects in a fresh, vibrant, and endearing manner. Her work is both playful and deeply rooted in a <b>profound appreciation for the natural world</b>, rendered through <b>expressive watercolour and inky mark-making</b>.</p></div></div>
+  <div class="sage"><div class="wrap two top"><div><h2>Themes and Inspiration</h2>
+    <ul><li>The textures and colours of <b>South African flora and fauna</b></li><li>A sense of curiosity and wonder from her <b>African childhood</b></li><li>A constant exploration and reinvention of her <b>artistic voice</b></li></ul>
+    <p><b>“I learnt the techniques of watercolour watching my father paint African landscapes”.</b></p>
+    <p>While Terry Angelos artistic style evolves, these elements remain at the core of her inspiration, grounding her work in both personal memory and the natural environment she cherishes.</p></div>
+    <div><h2>Why Collectors Love Terry Angelos the Artist</h2>
+    <p>Terry Angelos’ artistic style is more than illustration — it’s a <b>celebration of the South African natural landscape</b>, a playful yet thoughtful exploration of the living world, and a testament to curiosity, imagination, and artistic craftsmanship.</p>
+    <h3>Ready to start your own Terry Angelos Collection?</h3><a class="btn" href="#/shop">View the Shop</a></div></div></div>
+</section>
+
+<section class="page" id="author">
+  <img class="pagehero" data-u="2025/08/Author.webp" alt="Terry the Author hiding behind her book White Trash">
+  <div class="wrap two"><div><h1>Meet Terry – Author of the Bestseller <i>“White Trash”</i></h1>
+    <h2>A powerful memoir that holds the weight of a painful past and the freedom of forgiveness.</h2>
+    <a class="btn" href="https://terryangelosstudio.com/product/white-trash/">Buy the Book</a><a class="btn line" href="https://terryangelosstudio.com/excerpt/">Read an Excerpt</a></div>
+    <img style="max-height:74vh;width:auto;margin:auto" data-u="2025/08/White-Trash-Book-Cover-647x1024.jpg" alt="Front book cover of the book White Trash by Terry Angelos"></div>
+  <div class="sage"><div class="wrap two top"><div><h2>Terry Angelos the Author</h2>
+    <p>Terry Angelos is the author of <i>White Trash</i>, a memoir published by Melinda Ferguson. Her writing offers a raw and compelling account of her childhood in Rhodesia (now Zimbabwe), exploring themes of identity, resilience, race, and belonging. With honesty and depth, she reflects on the complexities of growing up in post-colonial Africa.</p>
+    <p>Through her memoir, Terry Angelos shares a personal story that resonates with readers who value authenticity and courage.</p>
+    <p><a href="#/about">Discover more about Terry’s background.</a></p>
+    <h3>“There is no greater agony than bearing an untold story inside you.“<br>– Maya Angelou</h3></div>
+    <div><h2>A Memoir That Resonates</h2>
+    <p><i>White Trash</i> has captivated readers worldwide, earning a spot on the <b>Exclusive Books Top 10 Bestselling Autobiography</b> for 13 consecutive months. With five reprints, it became a <b>South African Bestseller</b> and continues to spark conversations about identity, privilege, and belonging.</p>
+    <p>Raised during the Rhodesian bush war and immigrating to South Africa at age 11, Terry Angelos is shaped by a white culture that was racist, unstable, and deeply divided. Her childhood was bizarre, as adults around her insisted on living their version of normality while the world fell apart.</p>
+    <p><i>White Trash</i> is a remarkable memoir told with savage honesty, as the narrator unravels what it means to be a white African. It’s also a story about finding a shard of light amidst the depravity in a quest to reinvent the self.</p></div></div></div>
+  <div class="wrap"><h2>What Terry Is Doing Now</h2>
+    <p>“I’m sharing essays, behind-the-scenes glimpses, and the occasional midlife misadventure on my online journal, <b><i>Unwritten and Unbound.</i></b></p>
+    <p>It’s where the deeper work that grew out of White Trash continues – untangling shame, identity, faith, and the strange ways we are shaped by place.</p>
+    <p>I’m also (somewhat slowly, frequently in my pyjamas) working on my next memoir: a story about what happens after so-called happy endings, and the messy, sometimes absurd work of becoming whole.”</p>
+    <a class="btn" href="https://terryangelos.substack.com/subscribe">Join my Substack Tribe</a></div>
+  <div class="wrap"><h2>Readers Reflections</h2><div class="quotes">
+    <blockquote><p>“I was transfixed at the honesty of the writer although it was not my normal read the sample intrigued me so I bought and read<br>Simple honest style but very interesting<br>I was not surprised to see that the publisher was Melinda Ferguson who’s book smacked had the same effect on me<br>Brutally honest”</p><footer>Lew Geffen – 23 Feb 2023 (GoodReads review)</footer></blockquote>
+    <blockquote><p>“Telling your story is always challenging. Telling it when you aren’t exactly proud of history is more so. Terry tells her story frankly, emotionally and with imagination and intelligence. Youth treats us all differently. Most rebel then recover much like Terry.<br>Not everyone gets their happily ever after.<br>Her story, thankfully, follows this predictable arc.<br>Reminds me that we often have no idea of someone else’s trauma and past. Treat everyone kindly and with compassion, always.”</p><footer>Camilla Leurs – 13 Aug 2022 (GoodReads review)</footer></blockquote>
+    <blockquote><p>“Well written, captivating, and raw. I couldn’t put it down. I could feel her pain, her disappointment, and at times self-loathing. She’s blessed, not many stories like this end in a way hers ended. I just randomly picked it up… enjoyed it with tears and a box of tissues.”</p><footer>Thabie – (GoodReads review)</footer></blockquote>
+    <blockquote><p>“Loved this book, well written – story resonated with me growing up in the 70/80’s in South Africa – very real, honest memoir.”</p><footer>Kathy /Anna – 28 Jun 2022 (Takealot review)</footer></blockquote>
+    <blockquote><p>“I enjoyed this book so much. Terry wrote out her heart and gave the reader everything. I did not see the end coming, I was quite surprised! A good read.”</p><footer>Nomasonto – 04 July 2023 (Takealot review)</footer></blockquote>
+    <blockquote><p>“Incredibly moving for a fellow Zimbo – beautiful story of redemption. Brave and courageous. Telling your story can lead to others healing – thank you.”</p><footer>Stan – 22 Dec 2021 (Takealot review)</footer></blockquote></div>
+    <p><a href="https://terryangelosstudio.com/product/white-trash/">Buy your copy here</a> or at any of these outlets:</p>
+    <div class="logos"><img data-u="2025/02/Exclusive-Books-logo-1.jpg" alt="Exclusive Books logo"><img data-u="2025/02/Takealot-logo-1.jpg" alt="takealot.com logo"><img data-u="2025/02/Lot-logo-1.jpg" alt="loot.co.za logo"><img data-u="2025/02/Amazon-logo-1.jpg" alt="Amazon logo"></div></div>
+  <div class="sage"><div class="wrap two"><div><p>Don’t miss out!</p><h2>Get a special copy signed by me.</h2>
+    <p>If you would like your book to be addressed to someone other than yourself, please send a message once you have placed your order with what you would like inscribed.</p>
+    <a class="btn" href="#/contact">Send Message</a></div><img data-u="2025/03/Terry-the-Author.jpg" alt="Terry holding up her book White Trash"></div></div>
+</section>
+
+<section class="page" id="speaker">
+  <img class="pagehero" data-u="2025/08/Speaker.webp" alt="A collage of Terry Angelos Speaker at different events">
+  <div class="wrap"><h1>Terry Shares Stories of Reinvention, Resilience, and Reclaiming Identity</h1>
+    <p>Drawing from her candid and critically praised memoir White Trash, Terry Angelos the Speaker shares the complex journey of navigating shame, autonomy, and transformation after a year as a high-class call girl. Her talks explore the power of storytelling, the courage it takes to tell the truth, and the healing that follows.</p>
+    <p>Interwoven with this are insights from her life as a sought-after artist and creative entrepreneur—how she rebuilt a life rooted in curiosity, nature, and self-expression.</p></div>
+  <div class="sage"><div class="wrap"><h2>Find your place in the conversation – if you hold space for brave, creative or curious conversations, discover below how Terry can speak to your world.</h2><div class="aud">
+    <div><h3>Writers &amp; Memoirists</h3><p>Hear how Terry has woven storytelling, personal narrative and vulnerability into the creative process (Hosting writing groups and mindful and immersive watercolour experiences).</p></div>
+    <div><h3>Entrepreneurs &amp; Changemakers</h3><p>Terry’s talk is ideal for those navigating career shifts, self-reinvention and unconventional paths to success.</p></div>
+    <div><h3>Art &amp; Design Enthusiasts</h3><p>Terry is a diverse and multi-faceted creative that can engage with artists, illustrators and designers on the intersection of creativity, personal history and expression.</p></div>
+    <div><h3>Women’s Empowerment</h3><p>Audiences interested in stories of reinvention, challenging stereotypes and overcoming adversity will appreciate Terry’s authenticity.</p></div>
+    <div><h3>Mental Health &amp; Recovery Groups</h3><p>For audiences seeking inspiration on the journey to healing, self-discovery and navigating life’s complexities with courage.</p></div>
+    <div><h3>Universities &amp; Literary Festivals</h3><p>For students, academics and literary enthusiasts exploring themes of identity, vulnerability and storytelling, such as Franschhoek Literary Festival.</p></div></div>
+    <a class="btn" href="#/contact">Book Terry to Speak</a><a class="btn line" href="#/about">Find out more about Terry</a></div></div>
+  <div class="wrap"><h2>In Their Own Words</h2><div class="quotes">
+    <blockquote><p>“I have heard Terry speak on two occasions and found her to be real, authentic, vulnerable and engaging.”</p><footer>Cindy Norcott<br>Motivational Speaker, Author and Entrepreneur.</footer></blockquote>
+    <blockquote><p>“Terry, you are an incredibly strong woman – WOW WOW WOW! Your talk was phenomenal and touched every single life in the room.”</p><footer>Daniyel Berry<br>Style Me Image Consulting, Author, Founder of Great Women in Business</footer></blockquote>
+    <blockquote><p>“Terry speaks with raw honesty and grace, sharing her story in a way that is both profoundly stirring and deeply hopeful. She doesn’t just speak – she challenges, inspires and captivates.”</p><footer>Pastor Justine Wimbledon<br>OneLife Church, Sparkle Women’s Conference 2025</footer></blockquote>
+    <blockquote><p>“Terry’s honesty and courage deeply resonated with our Grade 9-12 girls. Her story was engaging, relatable and profoundly relevant to the challenges young women face today.”</p><footer>Kathryn Fannin<br>Deputy Head of Academics and Wellness</footer></blockquote></div>
+    <h2>Trusted by Leading Organisations</h2><p>Some of the many organisations where Terry has spoken.</p>
+    <div class="logos"><img data-u="2024/04/EO-Durban.jpg" alt="EO Durban"><img data-u="2024/04/Khwezi-Skills-Development-e1757659590511.jpg" alt="Khwezi Skills Development"><img data-u="2024/04/St.-Annes.jpg" alt="St. Annes"><img data-u="2024/04/Spar-1.jpg" alt="Spar"><img data-u="2024/04/KZN-Women-In-Business.jpg" alt="KZN Women In Business"></div>
+    <h2 style="margin-top:1.6em">Ready to Inspire Your Audience?</h2><a class="btn" href="#/contact">Book Terry to Speak</a></div>
+</section>
+
+<section class="page" id="portfolio">
+  <img class="pagehero" data-u="2025/08/Portfolio.webp" alt="A collage of different products Terry has created for different clients">
+  <div class="wrap"><h1>I connect with your brand story to create design that resonates and sells.</h1>
+    <h2>Curious about how we might work together?</h2>
+    <p>Let’s turn your brand story into art that makes people stop, smile and want to take it home!</p>
+    <p>Whether you’re a major retailer or a boutique brand, I bring a nature-inspired, storytelling approach to every collaboration. I’m known for getting to the heart of a brands identity and translating it into thoughtfully designed products, packaging, and prints. My distinctive style resonates with customers and sells well. From Mr. Price Home to niche studios, I create with purpose and commercial appeal.</p>
+    <p>Trusted by some of South Africa’s well loved brands.</p>
+    <div class="logos"><img data-u="2025/09/mrp-home-logo.webp" alt="MRP Home"><img data-u="2025/09/IDEAS_IDEES-PINK.webp" alt="Ideas / Idees"><img data-u="2025/09/east_coast_radio_house_and_garden.webp" alt="East Coast Radio House and Garden"></div></div>
+  <div class="sage"><div class="wrap"><h2>In Their Own Words</h2><div class="quotes">
+    <blockquote><p>Terry’s art has always inspired me, so asking her to design my logo felt like a natural choice.</p><p>She created something unique, filled with meaning and even reflected my grandchildren in the design.</p><p>I now have a logo that tells a story, and I’d recommend Terry to anyone wanting a logo that’s as special as their business.</p><footer>Susan Donnison<br>Owner, Cosy Corner Creations</footer></blockquote>
+    <blockquote><p>Last year, I had the absolute pleasure and delight of working closely with Terry to breathe life into a passion project of mine.</p><p>From our very first meeting, I realised that we were well aligned. Terry understood my vision immediately. She offered insightful suggestions without being pushy or veering far away from the vision in my heart.</p><p>Her gorgeous illustrations catapulted my diary to a superior level, making it a keepsake for my clients far beyond 2025. She captured the soft, whimsical, and dreamy message that I wanted to prevail throughout my diary- perfectly.</p><p>Terry is warm, efficient, wildly creative, and her love &amp; dedication is palpable in the art she creates.</p><footer>Lameez<br>My Balanced Life – Not Just Another Diary</footer></blockquote></div></div></div>
+  <div class="wrap"><h2>FAQ’S</h2>
+    <details><summary>How do I work with you?</summary><p>Let’s start with a conversation about your project and ideas. I create concepts that balance creative storytelling with commercial appeal. I love to collaborate and bring your vision to life whether it’s product or packaging. Communication and feedback is ongoing throughout the development and design process.</p></details>
+    <details><summary>Do you do private commissions?</summary><p>Yes I do. I work with both individuals and brands both big and small. Generally private art commissions will be original art works in my signature watercolour and pen style. Textile commissions can be limited due to minimum printing quantities. I am always available to discuss ideas.</p></details>
+    <details><summary>Do you wholesale your art and products?</summary><p>Yes, I do. Please <a href="#/contact">fill out the contact form</a> and I can send you the details. I also collaborate with boutiques and retailers to create collections that are uniquely yours and ideally suited to your location and market place….lets chat!</p></details>
+    <details><summary>Do you teach or host workshops?</summary><p>Yes, I have an online course to get you started with Watercolour. I host workshops and sip and paint events and am available to do private and corporate events. I also hold writing and journalling workshops and can also speak to smaller groups or corporate events. Let’s chat and see if I am a good fit for your unique and creative experience.</p></details>
+    <details><summary>Do you licence your designs?</summary><p>Yes I do. I have worked with large retailers and small boutique brands. I can create illustrations ideal for textiles, stationery, packaging and art prints. I can work according to a visual brief or collaborate on finding the inspiration to build a collection from scratch.</p></details>
+    <details><summary>Can I license your existing designs?</summary><p>Yes, I have a substantial portfolio of designs and illustrations with a proven track record of commercial appeal across homeware, stationery, ceramics, packaging and lifestyle products.</p></details>
+    <details><summary>Why should I consider hand drawn illustrations for my logo, label or product?</summary><p>There’s magic in artisan design. It has life and soul. My illustrations are fresh, full of character and charm. Hand-crafted design stands out in a world of sameness.</p></details>
+    <details><summary>Where can I purchase your artwork?</summary><p>My prints, originals and textiles are available at Stall G1 at <a href="https://www.waze.com/live-map/directions/shongweni-farmers-market-mr551-457?to=place.w.20121054.201341608.8795212">Shongweni Farmers Market</a> and <a href="#/shop">in my online shop.</a></p></details>
+    <details><summary>Do you work internationally?</summary><p>Yes, while I am based in South Africa I collaborate with clients and brands worldwide.</p></details>
+    <details><summary>Are you writing another book?</summary><p>Yes, I am working on the sequel to White Trash and it is planned to come out towards the end of 2026!</p></details>
+    <details><summary>Do you write for other people or publications?</summary><p>I am available for book coaching, ghost writing and submissions for publications that resonate with my core themes of curiosity, identity, nature, midlife, creativity, reinvention and resilience.</p></details>
+    <details><summary>Do you write anywhere else?</summary><p>Yes, you can <a href="https://terryangelos.substack.com/subscribe">follow me on Substack</a> where I write about life through my eyes.</p></details>
+    <h2 style="margin-top:1.6em">Still want to know more?</h2><p>From inspiration to illustration, I am here to assist you!</p><a class="btn" href="#/contact">Send a Question</a></div>
+</section>
+
+<section class="page" id="shop">
+  <div class="wrap"><h1>Shop</h1>
+    <p>More products coming soon. Please follow on our socials – <a href="https://facebook.com/terryangelosart">Facebook</a> and <a href="https://instagram.com/terryangelosart">Instagram</a></p>
+    <ul class="cats" id="cats"></ul></div>
+  <div class="sage"><div class="wrap two"><div><p><b>CHRISTMAS 2026 · LIMITED EDITION</b></p><h2>A little African magic for your Christmas table</h2>
+    <p>Celebrate the festive season with Terry Angelos’s original illustrations of African wildlife, proteas and palms. Soft green stripes and playful festive details bring a distinctly South African touch to your home.</p>
+    <p>Choose your favourite printed bow in green or red, in a tea towel or matching table runner.</p>
+    <a class="btn" href="https://terryangelosstudio.com/product/tea-towel-african-christmas-ltd-edition/">View tea towel · R180</a><a class="btn line" href="https://terryangelosstudio.com/product/table-runner-african-christmas-ltd-edition/">View table runner · R480</a></div>
+    <img class="pagehero" style="background:none" data-u="2026/12/African-Christmas-2026-–-African-Christmas-table-runner-with-wooden-Christmas-tree-and-mince-pies.jpg" alt="African Christmas table runner with wooden Christmas tree and mince pies"></div></div>
+  <div class="wrap"><h2>A4 Prints</h2><div class="wall" id="wall"></div>
+    <p style="margin-top:32px"><a class="btn" href="https://terryangelosstudio.com/product-category/a4-prints/">A4 Prints</a><a class="btn line" href="https://terryangelosstudio.com/product-category/a3-prints/">A3 Prints</a></p></div>
+  <div class="sage"><div class="wrap two"><img data-u="2026/11/Table-Runner-–-African-Garden-–-I04A3161-683x1024.jpg" alt="African Garden table runner with illustrated birds, insects and plants" style="max-height:80vh;width:auto">
+    <div><h2>Table Runners</h2><p>Discover illustrated table runners featuring original artwork by South African artist Terry Angelos. Locally woven, digitally printed and hand-sewn in small batches in Durban, these table linens celebrate South African nostalgia, indigenous botanicals, safari wildlife and coastal life. Each runner measures approximately 42 × 194 cm and brings colour and character to everyday meals and special occasions. They also make a thoughtful South African housewarming gift.</p><a class="btn" href="https://terryangelosstudio.com/product-category/table-runners/">Table Runners · R480</a></div></div></div>
+  <div class="wrap two"><div><h2>Tea Towels</h2><p>Discover illustrated tea towels featuring original artwork by South African artist Terry Angelos. Locally woven, digitally printed and hand-sewn in small batches in Durban, these kitchen textiles celebrate South African nostalgia, indigenous botanicals, wildlife and coastal life. Beautiful for everyday use or as a thoughtful South African gift.</p><a class="btn" href="https://terryangelosstudio.com/product-category/tea-towels/">Tea Towels · R180</a></div>
+    <img data-u="2026/10/south-african-icons-tea-towel-closeup.webp" alt="Close-up of the illustrated objects and symbols on the South African Icons tea towel."></div>
+</section>
+
+<section class="page" id="contact">
+  <div class="wrap two top"><div><h1>Contact Me-I’d Love To Hear From You</h1>
+    <p>📍 Address: Durban, South Africa <b>(Strictly by appointment only)</b><br>📧 Email: <a href="mailto:enquiries@terryangelosstudio.com">enquiries@terryangelosstudio.com</a><br>📞 Phone: <a href="tel:+27616778877">+27 61 677 8877</a></p>
+    <p>📍<b>Saturday Mornings – find me at <a href="https://www.waze.com/live-map/directions/shongweni-farmers-market-mr551-457?to=place.w.20121054.201341608.8795212">Shongweni Farmer’s Market,</a> Stall G1, 7.00am – 1.00pm</b></p>
+    <img class="pagehero" style="width:auto;max-height:320px" data-u="2025/05/Bird-2.png" alt="Little bird painted by Terry Angelos"></div>
+    <form id="form"><p style="margin:0">For any enquiries, please complete the form:</p>
+      <label>First Name<input name="first" autocomplete="given-name" required></label>
+      <label>Last Name<input name="last" autocomplete="family-name"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Subject<input name="subject"></label>
+      <label>Your Message<textarea name="msg" rows="6" required></textarea></label>
+      <div><button class="btn">Start the conversation</button></div></form></div>
+</section>
+</main>
+
+<a class="next" id="next"><span></span><img alt=""></a>
+
+<footer class="foot"><div class="wrap">
+  <div><h3>UNWRITTEN &amp; UNBOUND</h3><p>An intimate space for essays, art and unexpected beauty.</p><a href="https://terryangelos.substack.com/subscribe">Follow on Substack</a></div>
+  <div><h3>SOCIAL LINKS</h3><ul><li><a href="https://facebook.com/terryangelosart">Facebook</a></li><li><a href="https://instagram.com/terryangelosart">Instagram</a></li></ul></div>
+  <div><h3>LEGAL LINKS</h3><ul><li><a href="https://terryangelosstudio.com/copyright-notice/">Copyright Notice</a></li><li><a href="https://terryangelosstudio.com/cookie-policy/">Cookie Policy</a></li><li><a href="https://terryangelosstudio.com/privacy-policy/">Privacy Policy</a></li><li><a href="https://terryangelosstudio.com/terms-conditions/">Terms &amp; Conditions</a></li><li><a href="https://terryangelosstudio.com/refund-returns-policy/">Refunds &amp; Returns</a></li></ul></div>
+  <div><h3>CONTACT</h3><p>Cell: <a href="tel:+27616778877">+27 61 677 8877</a><br>Email: <a href="mailto:enquiries@terryangelosstudio.com">enquiries@terryangelosstudio.com</a></p><button id="still" aria-pressed="false">Pause movement</button></div>
+  <p>2026 Terry Angelos Studio<br>Design concept. The live site is <a href="https://terryangelosstudio.com/">terryangelosstudio.com</a></p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const UP='https://terryangelosstudio.com/wp-content/uploads/', SITE='https://terryangelosstudio.com/';
+const url=u=>encodeURI(UP+u);
+const P=(t,f,s,k)=>({t,k,u:'2025/07/a4-print-'+f+'.webp',l:SITE+'product/a4-'+s+'-digital-art-print-by-terry-angelos/'});
+const ART=[
+ P('Green Beetle','creatures-green-beetle','green-beetle','Creatures'),
+ P('Dragonfly','creatures-dragonfly-e1753348192968','dragonfly','Creatures'),
+ P('Bee','creatures-bee','bee','Creatures'),
+ P('Brown Beetle','creatures-brown-beetle','brown-beetle','Creatures'),
+ P('Chameleon','creature-chameleon','chameleon','Creatures'),
+ P('Butterfly','creatures-butterfly','butterfly','Creatures'),
+ P('Sunbird on Pincushion','birds-sunbird-on-pincushion-e1752763090232','sunbird-on-pincushion','Birds'),
+ P('Sunbird on Teacup','birds-sunbird-on-teacup','sunbird-on-teacup','Birds'),
+ P('Lilac-Breasted Roller on Teacup','birds-lilac-breasted-roller-on-teacup','lilac-breasted-roller-on-teacup','Birds'),
+ P('Kingfisher with Fish on Teacup','birds-kingfisher-with-fish-on-teacup','kingfisher-with-fish-on-teacup','Birds')];
+const RIVER=[...ART,
+ {t:'African Garden',k:'Table Runners',u:'2026/11/Table-Runner-–-African-Garden-–-I04A3161-683x1024.jpg',l:SITE+'product/table-runner-african-garden/'},
+ {t:'South African Icons',k:'Tea Towels',u:'2026/10/south-african-icons-tea-towel-closeup.webp',l:SITE+'product/south-african-icons-tea-towel/'}];
+$$('img[data-u]').forEach(i=>i.src=url(i.dataset.u));
+const pic=(a,alt)=>{const i=new Image();i.alt=alt===undefined?a.t+' by Terry Angelos':alt;i.src=url(a.u);return i};
+
+/* shop + ribbon */
+$('#cats').innerHTML=[['African Christmas Ltd Edition – 2026',2,'african-christmas-ltd-edition-2026'],['Table Runners',9,'table-runners'],['Tea Towels',8,'tea-towels'],['A3 Prints',38,'a3-prints'],['A4 Prints',51,'a4-prints'],['Books',1,'books']].map(c=>`<li><a href="${SITE}product-category/${c[2]}/">${c[0]} (${c[1]})</a></li>`).join('');
+ART.forEach(a=>{const l=document.createElement('a');l.href=a.l;l.append(pic(a));l.insertAdjacentHTML('beforeend',`<span>${a.t}</span><small>R190,00</small>`);$('#wall').append(l)});
+[0,1].forEach(n=>ART.forEach(a=>{const l=document.createElement('a');l.href=a.l;if(n){l.tabIndex=-1;l.setAttribute('aria-hidden','true')}l.append(pic(a));$('#ribbon').append(l)}));
+
+/* movement on or off */
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setStill(v){still=v;document.body.classList.toggle('still',v);const b=$('#still');b.setAttribute('aria-pressed',v);b.textContent=v?'Play movement':'Pause movement'}
+$('#still').onclick=()=>setStill(!still);setStill(still);
+
+/* opening film */
+const reel=[9,5,4,8,1,6].map(i=>pic(ART[i]));reel.forEach(i=>$('#film').append(i));
+let f=0;reel[0].className='in';
+setInterval(()=>{if(still||document.hidden||page!=='home')return;
+ const old=reel[f];f=(f+1)%reel.length;const nw=reel[f];
+ reel.forEach(i=>{if(i!==old&&i!==nw)i.className=''});old.className='out';nw.className='in'},4600);
+
+/* river */
+const river=$('#river'),flow=RIVER.map(a=>{const i=pic(a);$('#stage').prepend(i);return i});
+river.style.height=(RIVER.length*75+25)+'vh';
+let pos=0,shown=-1;const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function tick(t){
+ requestAnimationFrame(tick);if(page!=='home')return;
+ const r=river.getBoundingClientRect(),vh=innerHeight;if(r.top>vh||r.bottom<0)return;
+ const goal=clamp((70-r.top)/(r.height-vh+70),0,1)*(RIVER.length-1);
+ pos=still?Math.round(goal):pos+(goal-pos)*.09;
+ flow.forEach((im,i)=>{const d=i-pos,a=Math.abs(d);
+  im.style.opacity=clamp(1-(a-.22)/.5,0,1);
+  if(a>1){im.style.visibility='hidden';return}
+  im.style.visibility='';
+  const x=still?0:d*innerWidth*.42,y=still?0:d*vh*.16*(i%2?1:-1)+Math.sin(t/1500+i)*7;
+  im.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${still?1:1-a*.14})`});
+ $('#bar').style.transform=`scaleX(${pos/(RIVER.length-1)})`;
+ const n=Math.round(pos);if(n!==shown){shown=n;const a=RIVER[n];$('#capT').textContent=a.t;$('#capK').textContent=a.k+' ·';$('#capL').href=a.l}
+}
+
+/* pages: next picture grows into the next page */
+const ORDER=[['home','Home'],['about','About'],['artist','Artist/Illustrator'],['author','Author'],['speaker','Speaker'],['portfolio','Portfolio'],['shop','Shop'],['contact','Contact']];
+let page='',fromNext=false;
+const heroOf=id=>id==='home'?$('#film img.in'):$('#'+id+' .pagehero');
+function show(id){
+ page=id;$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+ $$('#nav a').forEach(a=>a.getAttribute('href')==='#/'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#nav').classList.remove('open-nav');$('#menu').setAttribute('aria-expanded','false');
+ const n=ORDER[(ORDER.findIndex(o=>o[0]===id)+1)%ORDER.length];
+ $('#next').href='#/'+n[0];$('#next span').textContent=n[1];$('#next img').src=heroOf(n[0]).src;
+ scrollTo(0,0)}
+function route(){
+ const id=location.hash.slice(2)||'home';if(!ORDER.some(o=>o[0]===id)||id===page)return;
+ const nx=$('#next img'),lift=fromNext;fromNext=false;
+ if(!page||still||!document.startViewTransition)return show(id);
+ if(lift)nx.style.viewTransitionName='hero';
+ let h;const vt=document.startViewTransition(()=>{nx.style.viewTransitionName='';show(id);if(lift){h=heroOf(id);h.style.viewTransitionName='hero'}});
+ vt.finished.finally(()=>{if(h)h.style.viewTransitionName=''})}
+$('#next').onclick=()=>{fromNext=true};
+addEventListener('hashchange',route);
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus()};
+$('#menu').onclick=()=>{$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open-nav'))};
+$('#form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+ location.href='mailto:enquiries@terryangelosstudio.com?subject='+encodeURIComponent(d.get('subject')||'Website enquiry')+'&body='+encodeURIComponent(d.get('msg')+'\n\n'+d.get('first')+' '+d.get('last')+'\n'+d.get('email'))};
+route();if(!page)show('home');requestAnimationFrame(tick);
+</script>
+</body>
+</html>
